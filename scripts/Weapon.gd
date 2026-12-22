@@ -93,8 +93,23 @@ func create_bullet_decal(object, decal_position, time):
 	object.add_child(decal)
 	decal.global_position = decal_position
 	
+	#create timer based on time argument
 	await get_tree().create_timer(time).timeout
 	decal.queue_free()
+	
+func create_bullet_particle(object, particle_position, particle_normal, color, time):
+	var particle = load("res://scenes/impact_particle.tscn").instantiate()
+	
+	object.add_child(particle)
+	particle.draw_pass_1.material.albedo_color = color
+	particle.emitting = true
+	
+	particle.global_position = particle_position
+	particle.global_rotation = particle_normal
+	
+	await get_tree().create_timer(time).timeout
+	particle.queue_free()
+	
 		
 func shoot_weapon(collision):
 	
@@ -116,46 +131,34 @@ func shoot_weapon(collision):
 		
 		timer = weapons[current_weapon]["rate"]
 		
-		
+		#camera rotation with the recoil
 		get_parent().rotation_degrees.x += randf_range(0.25, weapons[current_weapon]["damage"] * 0.01)
 		get_parent().rotation_degrees.y += randf_range(-0.5, 0.5)
 		
 		if collision is RigidBody3D:
+			#set apply_impulse to any peer and local
+			collision.rpc_config("apply_impulse",
+			{"rpc_mode": MultiplayerAPI.RPC_MODE_ANY_PEER,
+			"call_local": true,
+			"transfer_mode": MultiplayerPeer.TRANSFER_MODE_RELIABLE,
+			"channel": get_multiplayer_authority()})
+			
 			#apply a force onto a physics object to make it get knocked back
-			collision.apply_impulse(-global_transform.basis.z * clamp(weapons[current_weapon
+			collision.apply_impulse.rpc(-global_transform.basis.z * clamp(weapons[current_weapon
 			]["damage"] / collision.mass, 1, 10), $WeaponRay.get_collision_normal())	#apply push force
 			
 			#create a bullet hole decal
 			create_bullet_decal(collision, $WeaponRay.get_collision_point(), 5)
-			
-			if collision.find_child("CSGCombiner3D") != null:
-				#if collision.get_node("CSGCombiner3D").find_child("Timer") == null:
-					#var _timer = Timer.new()
-					#_timer.wait_time = 0.2
-					#_timer.one_shot = true
-					#collision.get_node("CSGCombiner3D").add_child(_timer)
-				
-				#create some CSG deformation
-				if collision.get_node("CSGCombiner3D").get_child_count() < 20 and create_deformation:
-						
-					
-					var sphere = CSGSphere3D.new()
-					sphere.operation = CSGShape3D.OPERATION_SUBTRACTION
-					sphere.radius = 0.25
-					sphere.radial_segments = 4
-					sphere.rings = 4
-					sphere.snap = 0.01
-					
-					collision.get_node("CSGCombiner3D").add_child(sphere)
-					sphere.global_position = $WeaponRay.get_collision_point()
-					
-					#collision.get_node("CSGCombiner3D").get_node("Timer").start()
+			create_bullet_particle(collision, $WeaponRay.get_collision_point(), $WeaponRay.get_collision_normal(), Color.ROSY_BROWN, 3)
 					
 		elif collision is StaticBody3D or collision is CSGShape3D:
 			create_bullet_decal(collision, $WeaponRay.get_collision_point(), 5)
-			
+			create_bullet_particle(collision, $WeaponRay.get_collision_point(), $WeaponRay.get_collision_normal(), Color.GRAY, 3)
+		
+		#if it's a player, run the damage function call through RPC
 		elif collision is CharacterBody3D:
 			collision.damage.rpc(weapons[current_weapon]["damage"], get_multiplayer_authority())
+			create_bullet_particle(collision, $WeaponRay.get_collision_point(), $WeaponRay.get_collision_normal(), Color.DARK_RED, 3)
 			
 	#if we run out of bullets in our mag
 	elif weapons[current_weapon]["mag"] <= 0:
@@ -200,10 +203,6 @@ func _physics_process(delta):
 		
 		#breathing-esque effect on the weapon
 		viewmodel.position.y += cos(delta * 2) * 0.0005
-		
-		#var arms_bone = viewmodel.get_node("arms/Sketchfab_model/PSX_First_Person_Arms_fbx/Object_2/RootNode/arms_armature/Object_5/Skeleton3D/BoneAttachment3D")
-		#arms_bone.global_position = viewmodel.get_node("Armature/Bone").global_position
-		#arms_bone.global_rotation = viewmodel.get_node("Armature/Bone").rotation - ARM_ANIM_ROTATION_OFFSET
 		
 
 #this function actually reloads our gun

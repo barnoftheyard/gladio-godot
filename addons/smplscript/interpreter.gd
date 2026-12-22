@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 class_name SmplscriptInterpreter
 
@@ -5,6 +6,8 @@ class_name SmplscriptInterpreter
 var program = ""
 
 @export var debug_mode = false
+
+@export var func_godot_properties: Dictionary = {}
 
 var clock_speed = 0.0
 var clock = 0.0
@@ -454,13 +457,18 @@ func _enter_tree():
 	if file == null and file_path != "":
 		error_print("Unable to access file: " + str(file.get_open_error()))
 		return
-		
-	program = file.get_as_text()
 	
-	#the big finale!
-	lexer(tokenizer(program), 0)
+	elif file != null:
+		program = file.get_as_text()
 	
-	if debug_mode:
-		print(variables)
+		#the big finale!
+		lexer(tokenizer(program), 0)
 	
-	return
+		if debug_mode:
+			print(variables)
+	
+		return
+
+func _func_godot_apply_properties(props: Dictionary) -> void:
+	if props.has("file_path"):
+		file_path = props["file_path"]

@@ -26,3 +26,39 @@
 ( 896 896 -16 ) ( 896 896 -15 ) ( 896 897.749999999999 -16 ) dev/red [ 0 0.5714285714285711 0 511.99982 ] [ 0 0 -1 -160 ] 270 0.1 0.1
 }
 }
+// entity 1
+{
+"classname" "crate"
+"origin" "328 -408 40"
+}
+// entity 2
+{
+"classname" "crate"
+"origin" "376 -376 40"
+}
+// entity 3
+{
+"classname" "crate"
+"origin" "248 -360 40"
+}
+// entity 4
+{
+"classname" "crate"
+"origin" "296 -328 40"
+}
+// entity 5
+{
+"classname" "crate"
+"origin" "360 -280 40"
+}
+// entity 6
+{
+"classname" "crate"
+"origin" "280 -280 40"
+}
+// entity 7
+{
+"classname" "smplscript"
+"origin" "216 -360 24"
+"file_path" "res://addons/smplscript/examples/fizzbuzz.txt"
+}

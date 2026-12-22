@@ -325,7 +325,7 @@ func _process(_delta):
 		HEAD.rotation_degrees.y -= controller_view_rotation.x * controller_sensitivity
 		HEAD.rotation_degrees.x -= controller_view_rotation.y * controller_sensitivity
 		
-	$DeathLabel.text = str(int($DeathTimer.time_left))
+	$DeathPanel/DeathLabel.text = str(int($DeathTimer.time_left))
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority():
@@ -376,7 +376,7 @@ func death_stuff():
 	immobile = true
 	gravity_on = false
 	
-	$DeathLabel.show()
+	$DeathPanel.show()
 	$Reticle.hide()
 
 #local function call to our player
@@ -389,7 +389,7 @@ func respawn_stuff():
 	immobile = false
 	gravity_on = true
 	
-	$DeathLabel.hide()
+	$DeathPanel.hide()
 	$Reticle.show()
 
 func _on_death_timer_timeout() -> void:
