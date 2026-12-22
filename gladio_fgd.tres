@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_tvis0"]
 [ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="4_mbjrh"]
 [ext_resource type="Script" uid="uid://c6f3elr45vaag" path="res://addons/smplscript/interpreter.gd" id="5_mbjrh"]
+[ext_resource type="Script" uid="uid://bbn6gdyc1h0rp" path="res://scripts/point_light.gd" id="6_gitp1"]
 
 [sub_resource type="Resource" id="Resource_tvis0"]
 script = ExtResource("4_mbjrh")
@@ -28,9 +29,22 @@ node_class = "Node3D"
 name_property = "smplscript"
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
 
+[sub_resource type="Resource" id="Resource_jkb4l"]
+script = ExtResource("4_mbjrh")
+script_class = ExtResource("6_gitp1")
+apply_rotation_on_map_build = false
+apply_scale_on_map_build = false
+classname = "point_light"
+description = "Point light."
+class_properties = Dictionary[String, Variant]({
+"energy": 1.0
+})
+node_class = "OmniLight3D"
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+
 [resource]
 script = ExtResource("2_4ixcc")
 fgd_name = "gladio"
 base_fgd_files = Array[Resource]([ExtResource("1_4dpgp")])
-entity_definitions = Array[Resource]([SubResource("Resource_tvis0"), SubResource("Resource_gitp1")])
+entity_definitions = Array[Resource]([SubResource("Resource_tvis0"), SubResource("Resource_gitp1"), SubResource("Resource_jkb4l")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

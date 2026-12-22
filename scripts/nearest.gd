@@ -15,4 +15,4 @@ func set_all_mesh_materials_nearest(node):
 				#for every surface, set the texture filter setting to nearest
 				for surface in range(0, child.mesh.get_surface_count()):
 					var material = child.mesh.surface_get_material(surface)
-					material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+					material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
