@@ -1,31 +1,68 @@
-[gd_scene format=3 uid="uid://cvd1w35jx46ep"]
+[gd_scene format=4 uid="uid://cvd1w35jx46ep"]
 
-[ext_resource type="Material" uid="uid://dpllmvhj7glh2" path="res://textures/gray.tres" id="1_genfv"]
-[ext_resource type="Material" uid="uid://5gfynywsg41j" path="res://textures/orange.tres" id="2_exixc"]
+[ext_resource type="Texture2D" uid="uid://dnlbsuuauklmm" path="res://textures/Skybox/skybox.jpeg" id="1_cnaw2"]
+[ext_resource type="Script" uid="uid://mv8n25byiw4h" path="res://scripts/nearest.gd" id="1_uu1iw"]
 [ext_resource type="ArrayMesh" uid="uid://dmr3t7go1eqva" path="res://models/aud/ref1.obj" id="3_aldv4"]
 [ext_resource type="Script" uid="uid://c6f3elr45vaag" path="res://addons/smplscript/interpreter.gd" id="6_cnaw2"]
+[ext_resource type="PackedScene" uid="uid://dys55ctpelh28" path="res://scenes/crate.tscn" id="7_5457m"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="9_ud3vi"]
+[ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="10_5457m"]
+[ext_resource type="Material" uid="uid://cw606vtvri74y" path="res://textures/dev/dark.tres" id="10_ivea3"]
+[ext_resource type="Material" uid="uid://dwpt4d77po6lu" path="res://textures/dev/red.tres" id="10_jvck6"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lf0gk"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kt6p6"]
+panorama = ExtResource("1_cnaw2")
+energy_multiplier = 1.5
 
 [sub_resource type="Sky" id="Sky_cnaw2"]
-sky_material = SubResource("ProceduralSkyMaterial_lf0gk")
+sky_material = SubResource("PanoramaSkyMaterial_kt6p6")
 
 [sub_resource type="Environment" id="Environment_kt6p6"]
 background_mode = 2
+background_energy_multiplier = 0.75
 sky = SubResource("Sky_cnaw2")
-ambient_light_source = 3
-ambient_light_color = Color(1, 1, 1, 1)
+fog_light_color = Color(0.75332165, 0.7774729, 0.81504613, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_u8q5f"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_n4xt4"]
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vsegq"]
-points = PackedVector3Array(41.5246, 10.7559, 35.4387, 39.347, -5.41125, -96.8863, 39.347, 6.05721, -96.702, 41.2996, 14.0449, 35.2954, 40.1666, -7.74204, 104.579, 40.1666, -10.3016, 104.989, 40.1666, -11.2537, 85.4827, 37.8926, -12.9106, -94.4915, 33.2079, -12.1254, -97.5822, 34.3409, -5.48544, -99.7927, 34.3409, 6.26741, -100.223, 39.347, -7.88424, -69.1523, 36.1971, -33.56, -55.0499, 36.1971, -32.4162, -60.3511, 36.8881, 10.9475, -94.4096, 27.5108, 27.8195, -39.7194, 27.2858, 28.3635, -35.8101, 26.9162, 28.9447, -7.70765, 27.0929, 28.0853, 13.5585, 27.1894, 27.7391, 15.9328, 40.2228, 14.725, 36.9123, 39.347, 0.863941, 101.345, 35.048, -7.97079, 107.731, 35.048, -10.5922, 107.281, 34.3409, -14.4809, 104.907, 37.0971, -20.0142, 97.702, 39.347, -13.8936, 102, 36.1971, -31.5136, 75.4329, 36.1971, -32.4842, 70.0908, 32.6213, -15.4207, -94.8804, -0.0105743, -12.4222, -98.626, -0.0105743, -5.44217, -100.591, -0.0105743, 6.46525, -100.918, -0.0105743, 11.405, -98.3599, 32.2115, 10.7991, -97.8278, -35.5192, -33.56, -55.0499, -35.5192, -32.4162, -60.3511, -0.0105743, -16.1255, -95.1056, 27.8001, 27.0343, -43.158, 0.0135345, 28.5057, -39.9241, 0.0135345, 29.1672, -35.8715, 0.0135345, 29.6, -7.4211, 0.0135345, 29.0189, 13.579, 32.2115, 2.43428, 102.573, 34.3409, 0.863941, 103.453, -0.0105743, -7.71113, 108.182, -0.0105743, -10.7405, 107.875, -0.0105743, 0.956676, 104.068, -0.0105743, -14.7962, 105.255, -0.0105743, -20.5335, 100.322, 32.3883, -20.0513, 99.8102, -35.5192, -31.5136, 75.4329, -35.5192, -32.4842, 70.0908, -33.5264, -5.48544, -99.7927, -31.8068, -15.4207, -94.8804, -32.4014, -12.1254, -97.5822, -33.5264, 6.26741, -100.223, -31.397, 10.7991, -97.8278, -26.9936, 27.0343, -43.158, 0.0135345, 27.5042, -43.4651, -38.5405, -7.88424, -69.1523, -38.5405, -5.41125, -96.8863, -39.3601, -11.2537, 85.4827, -37.078, -12.9106, -94.4915, -26.7043, 27.8195, -39.7194, -26.4793, 28.3635, -35.8101, -26.1097, 28.9447, -7.70765, -26.3909, 27.7391, 15.9328, -31.397, 2.43428, 102.573, 0.0135345, 28.246, 16.2193, -26.2784, 28.0853, 13.5585, -0.0105743, 2.77432, 103.024, -34.2335, -7.97079, 107.731, -34.2335, -10.5922, 107.281, -33.5264, -14.4809, 104.907, -33.5264, 0.863941, 103.453, -31.5818, -20.0513, 99.8102, -36.2906, -20.0142, 97.702, -38.5405, -13.8936, 102, -39.3601, -10.3016, 104.989, -38.5405, 6.05721, -96.702, -36.0816, 10.9475, -94.4096, -40.5654, 10.6879, 35.4387, -40.3485, 13.9769, 35.2954, -39.2797, 14.657, 36.9123, -38.5405, 0.863941, 101.345, -39.3601, -7.74204, 104.579)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cnaw2"]
+points = PackedVector3Array(1.2457376, 0.32267618, 1.0631602, 1.1804094, -0.1623376, -2.9065876, 1.1804094, 0.18171608, -2.9010613, 1.2389877, 0.4213482, 1.058862, 1.2049978, -0.23226118, 3.1373765, 1.2049978, -0.30904734, 3.1496575, 1.2049978, -0.3376103, 2.5644805, 1.1367772, -0.38731724, -2.8347454, 0.9962373, -0.36376208, -2.927465, 1.0302272, -0.1645633, -2.9937809, 1.0302272, 0.18802226, -3.0066755, 1.1804094, -0.23652709, -2.0745678, 1.0859127, -1.0067995, -1.6514964, 1.0859127, -0.97230136, -1.8105319, 1.1066442, 0.32842588, -2.8322892, 0.8253236, 0.83458364, -1.1909688, 0.818815, 0.8510908, -1.0743017, 0.8077259, 0.8683399, -0.2312293, 0.81278825, 0.842559, 0.40675497, 0.815681, 0.8321725, 0.47798324, 1.2066853, 0.4417503, 1.1073711, 1.1804094, 0.025918245, 3.0403588, 1.0514407, -0.2391237, 3.2319381, 1.0514407, -0.31776458, 3.2184293, 1.0302272, -0.43442756, 3.1472013, 1.1129117, -0.60042655, 2.9310606, 1.1804094, -0.41680753, 3.0600083, 1.0859127, -0.9454076, 2.2629883, 1.0859127, -0.974527, 2.1027248, 0.9786396, -0.46261954, -2.846412, -0.00031721592, -0.3726648, -2.9587808, -0.00031721592, -0.16326499, -3.0171142, -0.00031721592, 0.19395745, -3.0275528, -0.00031721592, 0.34215093, -2.9507983, 0.96634555, 0.3239745, -2.9348333, -1.0655748, -1.0067995, -1.6514964, -1.0655748, -0.97230136, -1.8105319, -0.00031721592, -0.48376358, -2.8531663, 0.8340018, 0.8110285, -1.294741, 0.00040590763, 0.8551712, -1.1977232, 0.00040590763, 0.8750169, -1.0761439, 0.00040590763, 0.888, -0.22263265, 0.00040590763, 0.87056553, 0.40736914, 0.96634555, 0.073028564, 3.0772011, 1.0302272, 0.025918245, 3.1036046, -0.00031721592, -0.23133385, 3.2454474, -0.00031721592, -0.32221597, 3.2362368, -0.00031721592, 0.028700352, 3.1220257, -0.00031721592, -0.44370127, 3.1576397, -0.00031721592, -0.6160064, 3.0096571, 0.97164893, -0.6015394, 2.9943063, -1.0655748, -0.9454076, 2.2629883, -1.0655748, -0.974527, 2.1027248, -1.0057912, -0.1645633, -2.9937809, -0.9542036, -0.46261954, -2.846412, -0.9720423, -0.36376208, -2.927465, -1.0057912, 0.18802226, -3.0066755, -0.94190943, 0.3239745, -2.9348333, -0.8095658, 0.8110285, -1.294741, 0.00040590763, 0.8251245, -1.3039515, -1.1562145, -0.23652709, -2.0745678, -1.1562145, -0.1623376, -2.9065876, -1.180803, -0.3376103, 2.5644805, -1.1123409, -0.38731724, -2.8347454, -0.8008876, 0.83458364, -1.1909688, -0.7943789, 0.8510908, -1.0743017, -0.7832899, 0.8683399, -0.2312293, -0.7917272, 0.8321725, 0.47798324, -0.94190943, 0.073028564, 3.0772011, 0.00040590763, 0.84738135, 0.4865799, -0.78835225, 0.842559, 0.40675497, -0.00031721592, 0.08322954, 3.09071, -1.0267636, -0.2391237, 3.2319381, -1.0267636, -0.31776458, 3.2184293, -1.0057912, -0.43442756, 3.1472013, -1.0057912, 0.025918245, 3.1036046, -0.94745386, -0.6015394, 2.9943063, -1.0887167, -0.60042655, 2.9310606, -1.1562145, -0.41680753, 3.0600083, -1.180803, -0.30904734, 3.1496575, -1.1562145, 0.18171608, -2.9010613, -1.0824492, 0.32842588, -2.8322892, -1.2169623, 0.3206359, 1.0631602, -1.2104536, 0.41930795, 1.058862, -1.1783923, 0.43971014, 1.1073711, -1.1562145, 0.025918245, 3.0403588, -1.180803, -0.23226118, 3.1373765)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lf0gk"]
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_4tg7h"]
+_surfaces = [{
+"aabb": AABB(-16, -0.5, -16, 32, 0.5, 32),
+"attribute_data": PackedByteArray("AACQwAAAAAAAALBAAAAAAAAAsEAAACA+AACQwAAAID4AALBAAAAgPgAAkMAAACA+AACQwAAAAAAAALBAAAAAAAAAsMAAALBAAACwwAAAkMAAAJBAAACQwAAAkEAAALBAAACwQAAAsEAAAJDAAACwQAAAkMAAAJDAAACwQAAAkMAAALDAAAAAAAAAkEAAAAAAAACQQAAAID4AALDAAAAgPgAAkEAAACA+AACwwAAAID4AALDAAAAAAAAAkEAAAAAA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("10_ivea3"),
+"name": "dev/dark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAQQAAAAAAAIDBAACAwQAAAAAAAIDBAACAwQAAAL8AAIDBAACAQQAAAL8AAIDBAACAwQAAAL8AAIBBAACAwQAAAL8AAIDBAACAwQAAAAAAAIDBAACAwQAAAAAAAIBBAACAwQAAAL8AAIBBAACAQQAAAL8AAIBBAACAQQAAAL8AAIDBAACAwQAAAL8AAIDBAACAwQAAAAAAAIBBAACAwQAAAAAAAIDBAACAQQAAAAAAAIDBAACAQQAAAAAAAIBBAACAQQAAAAAAAIBBAACAQQAAAAAAAIDBAACAQQAAAL8AAIDBAACAQQAAAL8AAIBBAACAQQAAAL8AAIBBAACAwQAAAL8AAIBBAACAwQAAAAAAAIBBAACAQQAAAAAAAIBB/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-28, -1, -28, 56, 0.5, 56),
+"attribute_data": PackedByteArray("//+vwAAAAAAAAJBAAAAAAAAAkEAAACA+//+vwAAAID4AALBAAAAgPgAAkMAAACA+AACQwAAAAAAAALBAAAAAAAAAsMAAAJBAAACwwP//r8AAAJBA//+vwAAAkEAAAJBAAACwQAAAkEAAAJDAAACQQAAAkMD//6/AAACwQP//r8AAALDAAAAAAAAAkEAAAAAAAACQQAAAID4AALDAAAAgPv//r0AAACA+AACQwAAAID4AAJDAAAAAAP//r0AAAAAA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("10_jvck6"),
+"name": "dev/red",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AADgQQAAAL8AAODBAADgwQAAAL8AAODBAADgwQAAgL8AAODBAADgQQAAgL8AAODBAADgwQAAgL8AAOBBAADgwQAAgL8AAODBAADgwQAAAL8AAODBAADgwQAAAL8AAOBBAADgwQAAgL8AAOBBAADgQQAAgL8AAOBBAADgQQAAgL8AAODBAADgwQAAgL8AAODBAADgwQAAAL8AAOBBAADgwQAAAL8AAODBAADgQQAAAL8AAODBAADgQQAAAL8AAOBBAADgQQAAAL8AAOBBAADgQQAAAL8AAODBAADgQQAAgL8AAODBAADgQQAAgL8AAOBBAADgQQAAgL8AAOBBAADgwQAAgL8AAOBBAADgwQAAAL8AAOBBAADgQQAAAL8AAOBB/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ud3vi"]
+points = PackedVector3Array(16, 0, 16, 16, -0.5, 16, -16, 0, 16, -16, -0.5, 16, 16, 0, -16, 16, -0.5, -16, -16, 0, -16, -16, -0.5, -16)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5457m"]
+points = PackedVector3Array(28, -0.5, 28, 28, -1, 28, -28, -0.5, 28, -28, -1, 28, 28, -0.5, -28, 28, -1, -28, -28, -0.5, -28, -28, -1, -28)
+
 [node name="test_world" type="Node3D" unique_id=665985900]
+script = ExtResource("1_uu1iw")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=223548464]
 environment = SubResource("Environment_kt6p6")
@@ -36,77 +73,35 @@ layers = 7
 light_energy = 2.0
 shadow_enabled = true
 
-[node name="terrain" type="CSGCombiner3D" parent="." unique_id=1991633689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -9)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="terrain" unique_id=2076277725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.5, 10)
-use_collision = true
-size = Vector3(30, 1, 30)
-material = ExtResource("1_genfv")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="terrain" unique_id=2079500390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -10)
-use_collision = true
-size = Vector3(10, 1, 10)
-material = ExtResource("1_genfv")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="terrain" unique_id=876324376]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.8, -13)
-use_collision = true
-size = Vector3(4, 0.5, 4)
-material = ExtResource("1_genfv")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="terrain" unique_id=1091820428]
-transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, -9.5, 1.2, -10)
-use_collision = true
-size = Vector3(10, 1, 10)
-material = ExtResource("1_genfv")
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="terrain" unique_id=2143375272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, -15.5)
-use_collision = true
-size = Vector3(19, 8, 1)
-material = ExtResource("2_exixc")
-
-[node name="PhysicsBody" type="RigidBody3D" parent="." unique_id=2073690001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.47838, 0.40318, 5.67005)
-mass = 5.0
-contact_monitor = true
-max_contacts_reported = 6
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=711290740]
-shape = SubResource("BoxShape3D_u8q5f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhysicsBody" unique_id=434163922]
-mesh = SubResource("BoxMesh_n4xt4")
-
 [node name="PhysicsBody2" type="RigidBody3D" parent="." unique_id=1821903237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85632, 0.357488, 5.67005)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85632, 0.9133158, 5.67005)
 mass = 2000.0
 contact_monitor = true
 max_contacts_reported = 6
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsBody2" unique_id=17515578]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_vsegq")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PhysicsBody2" unique_id=1365107803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17582798, 0)
 mesh = ExtResource("3_aldv4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsBody2" unique_id=817547898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17582798, 0)
+shape = SubResource("ConvexPolygonShape3D_cnaw2")
 
 [node name="SmplscriptInterpreter" type="Node3D" parent="." unique_id=1528875187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3404961, 0.5148986, -3.4917293)
 script = ExtResource("6_cnaw2")
 debug_mode = true
-file_path = "res://addons/smplscript/examples/fizzbuzz.smpl"
+file_path = "res://addons/smplscript/examples/fizzbuzz.txt"
+show_icon = false
 quiet = true
 metadata/_custom_type_script = "uid://c6f3elr45vaag"
 
 [node name="SmplscriptInterpreter2" type="Node3D" parent="." unique_id=341707123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9426298, 0.8773068, 0)
 script = ExtResource("6_cnaw2")
-file_path = "res://addons/smplscript/examples/rotate.smpl"
+debug_mode = true
+file_path = "res://addons/smplscript/examples/rotate.txt"
+show_icon = false
 quiet = true
 metadata/_custom_type_script = "uid://c6f3elr45vaag"
 
@@ -114,12 +109,48 @@ metadata/_custom_type_script = "uid://c6f3elr45vaag"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3184385)
 mesh = SubResource("BoxMesh_lf0gk")
 
-[node name="SmplscriptInterpreter3" type="Node3D" parent="." unique_id=332828016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4908628, 0.80996037, 0)
-script = ExtResource("6_cnaw2")
-file_path = "res://addons/smplscript/examples/error test.smpl"
-quiet = true
-metadata/_custom_type_script = "uid://c6f3elr45vaag"
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=200354002]
+script = ExtResource("9_ud3vi")
+local_map_file = "uid://dkk1axq2y4ama"
+map_settings = ExtResource("10_5457m")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 
-[connection signal="body_entered" from="PhysicsBody" to="PhysicsBody" method="_on_body_entered"]
-[connection signal="body_entered" from="PhysicsBody2" to="PhysicsBody2" method="_on_body_entered"]
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=1176910551]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=926221288]
+mesh = SubResource("ArrayMesh_4tg7h")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1014669598]
+shape = SubResource("ConvexPolygonShape3D_ud3vi")
+
+[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=439154931]
+shape = SubResource("ConvexPolygonShape3D_5457m")
+
+[node name="entity_1_crate" parent="FuncGodotMap" unique_id=2035229211 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.75, 1.25, 10.25)
+
+[node name="entity_2_crate" parent="FuncGodotMap" unique_id=869792994 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.75, 1.25, 11.75)
+
+[node name="entity_3_crate" parent="FuncGodotMap" unique_id=880179602 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.25, 1.25, 7.75)
+
+[node name="entity_4_crate" parent="FuncGodotMap" unique_id=2034749739 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.25, 1.25, 9.25)
+
+[node name="entity_5_crate" parent="FuncGodotMap" unique_id=1478209910 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.75, 1.25, 11.25)
+
+[node name="entity_6_crate" parent="FuncGodotMap" unique_id=764868285 instance=ExtResource("7_5457m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.75, 1.25, 8.75)
+
+[node name="entity_7_smplscript" type="Node3D" parent="FuncGodotMap" unique_id=1757288199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0.75, 6.75)
+script = ExtResource("6_cnaw2")
+func_godot_properties = Dictionary[String, Variant]({
+"classname": "smplscript",
+"file_path": "res://addons/smplscript/examples/fizzbuzz.txt",
+"origin": "216 -360 24"
+})
+file_path = "res://addons/smplscript/examples/fizzbuzz.txt"

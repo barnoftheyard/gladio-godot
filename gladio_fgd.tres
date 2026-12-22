@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://dkrysc3vmvh5p"]
+
+[ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_4dpgp"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_4ixcc"]
+[ext_resource type="PackedScene" uid="uid://dys55ctpelh28" path="res://scenes/crate.tscn" id="2_dbcu1"]
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_tvis0"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="4_mbjrh"]
+[ext_resource type="Script" uid="uid://c6f3elr45vaag" path="res://addons/smplscript/interpreter.gd" id="5_mbjrh"]
+
+[sub_resource type="Resource" id="Resource_tvis0"]
+script = ExtResource("4_mbjrh")
+scene_file = ExtResource("2_dbcu1")
+classname = "crate"
+description = "Test entity."
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+
+[sub_resource type="Resource" id="Resource_gitp1"]
+script = ExtResource("4_mbjrh")
+script_class = ExtResource("5_mbjrh")
+apply_rotation_on_map_build = false
+apply_scale_on_map_build = false
+classname = "smplscript"
+description = "A smplscript interpreter node."
+class_properties = Dictionary[String, Variant]({
+"file_path": ""
+})
+node_class = "Node3D"
+name_property = "smplscript"
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+
+[resource]
+script = ExtResource("2_4ixcc")
+fgd_name = "gladio"
+base_fgd_files = Array[Resource]([ExtResource("1_4dpgp")])
+entity_definitions = Array[Resource]([SubResource("Resource_tvis0"), SubResource("Resource_gitp1")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

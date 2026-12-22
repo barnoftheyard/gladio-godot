@@ -1,0 +1,49 @@
+let int a 0								; accumulator
+let int b 100							; end of loop
+let int c 0								; compariters
+let int d 0
+let int e 0
+let int f 0
+
+loop:
+inc a									; increment accumulator
+set c a									; set compare register
+
+if > a b end							; if accumulator is greater than b, jump to end
+
+mod c 3									; moduluo 3
+set d c
+set c a
+
+if == d 0 fizz							; jump to fizz
+
+mod c 5
+set e c
+set c a
+
+if == e 0 buzz
+
+mod c 15
+set f c
+set c a
+
+if == f 0 fizzbuzz
+
+print a									; if not moduluo 3, 5, or 15, print the number
+
+goto loop								; go back to start of loop
+
+fizz:
+print "Fizz"
+goto loop
+
+buzz:
+print "Buzz"
+goto loop
+
+fizzbuzz:
+print "Fizzbuzz"
+goto loop
+
+end:									; done
+print "Done!"

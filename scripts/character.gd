@@ -56,7 +56,12 @@ extends CharacterBody3D
 @export var continuous_jumping : bool = true
 @export var view_bobbing : bool = true
 @export var jump_animation : bool = true
+@export var gravity_on : bool = true
 @export var health : int = 100
+
+@export_group("Network Settings")
+@export var network_position : Vector3 = Vector3.ZERO
+@export var network_interpolation : bool = true
 
 # Member variables
 var speed : float = base_speed
@@ -65,11 +70,13 @@ var current_speed : float = 0.0
 var state : String = "normal"
 var low_ceiling : bool = false # This is for when the cieling is too low and the player needs to crouch.
 var was_on_floor : bool = true
+var is_dead : bool = false
 
 # Get the gravity from the project settings to be synced with RigidBody nodes
 var gravity : float = ProjectSettings.get_setting("physics/3d/default_gravity") # Don't set this as a const, see the gravity section in _physics_process
 
 func _enter_tree():
+	#used as a fallback / redundancy
 	set_multiplayer_authority(name.to_int())
 
 func _ready():
@@ -94,7 +101,11 @@ func _ready():
 	if is_multiplayer_authority():
 		$Head/Camera.current = is_multiplayer_authority()
 		
-		$male.hide()
+		$BodyMesh.hide()
+		$Head/Camera/HeadMesh.hide()
+		
+		$PlayerModel.hide()
+		
 		
 	#if this player node is not the main player hide the GUI
 	else:
@@ -106,13 +117,13 @@ func _physics_process(delta):
 	
 	# Gravity
 	#gravity = ProjectSettings.get_setting("physics/3d/default_gravity") # If the gravity changes during your game, uncomment this code
-	if not is_on_floor():
+	if not is_on_floor() and gravity_on:
 		velocity.y -= gravity * delta
 	
 	handle_jumping()
 	
+	#get the input direction
 	var input_dir = Vector2.ZERO
-	
 	if !immobile and is_multiplayer_authority():
 		input_dir = Input.get_vector(LEFT, RIGHT, FORWARD, BACKWARD)
 		
@@ -130,10 +141,16 @@ func _physics_process(delta):
 		$Head/Weapon/SubViewportContainer/SubViewport/WeaponViewmodel.transform = $Head/Camera.transform
 	
 	#code for the character animation
-	#match player model rotation and also rotate
-	$male.rotation_degrees.y = HEAD.rotation_degrees.y + 180
-	$male.character_animation(input_dir, is_on_floor(), state, delta)
-	$male/Armature/Skeleton3D/SpineOverride.rotation_degrees.x = -HEAD.rotation_degrees.x
+	$BodyMesh.rotation.y = $Head.rotation.y
+	
+	#flip the playermodel by a whole radian
+	$PlayerModel.rotation = $BodyMesh.global_rotation + Vector3(0, PI, 0)
+	
+	#interpolate smooth the position of other players
+	if not is_multiplayer_authority() and network_interpolation:
+		position = position.lerp(network_position, delta * get_node("/root/Root").tick_rate)
+	else:
+		network_position = global_position
 	
 	#do the footstep sounds
 	footsteps(input_dir)
@@ -144,7 +161,7 @@ func _physics_process(delta):
 		#this pushes physics objects
 		if collision.get_collider() is RigidBody3D:
 			collision.get_collider().apply_central_impulse(-collision.get_normal() * 
-			collision.get_collider().mass)	#apply push force
+			sqrt(collision.get_collider().mass))	#apply push force
 	
 	#jump animation handling
 	if jump_animation:
@@ -274,7 +291,7 @@ func headbob_animation(moving):
 	if moving and is_on_floor():
 		var use_headbob_animation : String
 		match state:
-			"normal","crouching":
+			"normal", "crouching":
 				use_headbob_animation = "walk"
 			"sprinting":
 				use_headbob_animation = "sprint"
@@ -301,11 +318,14 @@ func _process(_delta):
 	#clamp camera rotation to 90 degrees
 	HEAD.rotation.x = clamp(HEAD.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 	
+	
 	#controller support
 	if is_multiplayer_authority():
 		var controller_view_rotation = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 		HEAD.rotation_degrees.y -= controller_view_rotation.x * controller_sensitivity
 		HEAD.rotation_degrees.x -= controller_view_rotation.y * controller_sensitivity
+		
+	$DeathPanel/DeathLabel.text = str(int($DeathTimer.time_left))
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_multiplayer_authority():
@@ -318,21 +338,66 @@ func footsteps(moving):
 	#function has to the only floor variant to prevent bug
 	elif !moving or !is_on_floor_only():
 		$Footsteps/FootstepsTimer.stop()
+		
 
 @rpc("any_peer", "call_local", "reliable")
 func damage(amount, killer_id):
-	health -= amount
 	
-	if health <= 0:
-		get_node("/root/Root").players[get_multiplayer_authority()]["deaths"] += 1
-		get_node("/root/Root").players[killer_id]["kills"] += 1
+	if not is_dead:
 		
-		print(get_node("/root/Root").players[get_multiplayer_authority()]["name"] + 
-		" got fragged by " + get_node("/root/Root").players[killer_id]["name"])
+		health -= amount
+	
+		$DamageSound.pitch_scale = randf_range(0.5, 1.25)
+		$DamageSound.play()
+	
+		$DamageAnimation.play("damage")
+	
+		if health <= 0:
+			
+			#global function calls to all players
+			get_node("/root/Root").players[get_multiplayer_authority()]["deaths"] += 1
+			get_node("/root/Root").players[killer_id]["kills"] += 1
+			
+			print(get_node("/root/Root").players[get_multiplayer_authority()]["name"] + 
+			" got fragged by " + get_node("/root/Root").players[killer_id]["name"])
+			
+			is_dead = true
+			$DamageAnimation.play("death")
+			death_stuff.rpc_id(get_multiplayer_authority())
 		
-		health = 100
-		position = Vector3.ZERO
 
+#local function call to our player
+@rpc("any_peer", "call_local", "reliable")
+func death_stuff():
+	$DeathTimer.start()
+	
+	$Collision.set_deferred("disabled", true)
+	
+	immobile = true
+	gravity_on = false
+	
+	$DeathPanel.show()
+	$Reticle.hide()
+
+#local function call to our player
+@rpc("any_peer", "call_local", "reliable")
+func respawn_stuff():
+	$Collision.set_deferred("disabled", false)
+	
+	health = 100
+	position = Vector3.ZERO
+	immobile = false
+	gravity_on = true
+	
+	$DeathPanel.hide()
+	$Reticle.show()
+
+func _on_death_timer_timeout() -> void:
+	respawn_stuff.rpc_id(get_multiplayer_authority())
+	is_dead = false
+	
+	$DamageAnimation.play("RESET")
+	
 func _on_footsteps_timer_timeout():
 	#adjust the timing of the steps to our current player speed
 	$Footsteps/FootstepsTimer.wait_time = (2 / current_speed)
