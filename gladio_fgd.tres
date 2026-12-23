@@ -37,7 +37,8 @@ apply_scale_on_map_build = false
 classname = "point_light"
 description = "Point light."
 class_properties = Dictionary[String, Variant]({
-"energy": 1.0
+"energy": 1.0,
+"omni_range": 5.0
 })
 node_class = "OmniLight3D"
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

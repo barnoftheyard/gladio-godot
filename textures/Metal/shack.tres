@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chv8xqiv6437k"]
+
+[ext_resource type="Texture2D" uid="uid://cur62i68e3u2v" path="res://textures/Metal/shack.png" id="1_ckusl"]
+
+[resource]
+albedo_texture = ExtResource("1_ckusl")
+metallic_specular = 0.0
+texture_filter = 2
